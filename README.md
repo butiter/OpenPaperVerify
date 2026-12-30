@@ -2,7 +2,13 @@
 
 *Beyond Peer Review, Toward Verified Science.*
 
+This repository contains the source code for [openpaperverify.com](https://openpaperverify.com/). The project’s developer personally covers the cost of hosting the site.
+
 OpenPaperVerify is a Django application for publishing signed reports on research findings. Readers can search by title, DOI or researcher. Contributors describe each claim in their own words, document what they tested, and share the evidence for their conclusions.
+
+## Contributing
+
+We welcome code contributions from everyone. To fix a bug or improve the site, [run the project locally](#run-locally), [check your changes](#check-a-change) and open a pull request. Once we merge your code, we’ll deploy it to the live site as part of a release.
 
 ## What a report contains
 
