@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Review standards · OpenPaperVerify{% endblock %}
+{% block content %}<div class="wrap narrow page-space prose">
+<div class="overline">Editorial policy</div><h1>Review standards</h1>
+<p class="opening">An editor checks attribution, public access and the completeness of the evidence. The scientific assessment belongs to the named contributors.</p>
+<h2>What we check</h2>
+<ul>
+ <li>The source is a formally published journal article or conference paper with a matching DOI.</li>
+ <li>Each contributor has a verified name, organization and authenticated ORCID iD. Each has signed the current version.</li>
+ <li>Each contribution identifies what the team tested. The available evidence should support the comparisons.</li>
+ <li>When shared, public code should include the environment and commands. Links to code and actual outputs must identify fixed versions.</li>
+ <li>Reproductions compare the reported settings and results, including any relevant tolerance. Ablations isolate the effect of a component.</li>
+ <li>Generalizability tests explain how the setting changed. Claim challenges identify the disputed statement and the evidence for a problem with the comparison or reasoning.</li>
+</ul>
+{% include "journal/evidence_notice.html" %}
+<p>Editors can request changes or decline publication if they cannot assess the work. Missing links are disclosed to coauthors, editors and readers.</p>
+{% include 'journal/outcomes.html' %}
+<h2>Independence and responsibility</h2>
+<p>Editors must recuse themselves from their own work or other conflicts. Original authors can report a reproduction with attribution. AI-assisted work follows the same evidence and individual responsibility standards.</p>
+<p>Publication does not mean an editor reran the experiment or independently endorsed the finding. Readers should inspect external repositories before running any code.</p>
+<h2>Corrections and disputes</h2>
+<p>Verified researchers can discuss evidence publicly. An original author can request a labeled response, subject to an authorship check. Keep criticism specific to the work. Never publish private information or target individuals.</p>
+<p>To request a correction, report broken evidence, appeal a decision or flag a conflict, send the report link and supporting information to <a href="mailto:{{ editor_contact }}">{{ editor_contact }}</a>. Editors may ask for clarification, remove comments or withdraw reports. A signatory may withdraw a report from its detail page.</p>
+</div>{% endblock %}

@@ -1,0 +1,21 @@
+<aside class="stack">
+  <div class="panel stack">
+   <div class="overline">Evidence</div>
+   {% if report.code_url %}
+   <div><a href="{{ report.code_url }}" class="text-link" target="_blank" rel="noopener noreferrer nofollow ugc"><svg class="i"><use href="#code"/></svg>Complete code <svg class="i"><use href="#out"/></svg></a>
+   <code class="version" translate="no">{{ report.code_version|default:report.code_url }}</code></div>
+   {% else %}<div class="missing-link"><svg class="i"><use href="#code"/></svg>Code link not provided{% if report.code_version %}<code class="version" translate="no">{{ report.code_version }}</code>{% endif %}</div>{% endif %}
+   {% if report.results_url %}
+   <div><a href="{{ report.results_url }}" class="text-link" target="_blank" rel="noopener noreferrer nofollow ugc"><svg class="i"><use href="#database"/></svg>Actual outputs <svg class="i"><use href="#out"/></svg></a>
+   <code class="version" translate="no">{{ report.results_version|default:report.results_url }}</code></div>
+   {% else %}<div class="missing-link"><svg class="i"><use href="#database"/></svg>Output link not provided{% if report.results_version %}<code class="version" translate="no">{{ report.results_version }}</code>{% endif %}</div>{% endif %}
+   {% if report.missing_evidence and not report.is_public %}<p class="help">Links are optional. An editor may reject the report if either link is missing.</p>{% endif %}
+   <div class="divider"></div>
+   <div class="overline">Original paper</div>
+   <div><a class="doi" href="{{ report.paper.doi_url }}" rel="noopener noreferrer" target="_blank" translate="no">{{ report.paper.doi }} <svg class="i tiny"><use href="#out"/></svg></a>
+   <p class="help">{{ report.paper.authors }}</p></div>
+   {% if report.is_public %}<a class="small-link" href="{{ report.paper.get_absolute_url }}">All reports on this paper</a>
+    <a class="btn subtle" href="{% url 'citation' report.pk %}">Download BibTeX</a>{% endif %}
+  </div>
+  <p class="help">Contributors assess the results. Editors check identity and evidence. <a href="{% url 'guidelines' %}">Review standards</a></p>
+ </aside>

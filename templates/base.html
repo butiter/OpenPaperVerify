@@ -1,0 +1,56 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fdfdfb">
+<title>{% block title %}OpenPaperVerify · Independent research verification{% endblock %}</title>
+<meta name="description" content="{% block description %}Explore independent verifications of published research. Read signed reports and inspect the evidence behind individual contributions.{% endblock %}">
+{% if canonical %}
+<link rel="canonical" href="{{ site_origin }}{{ canonical }}">
+<meta property="og:url" content="{{ site_origin }}{{ canonical }}">
+<meta property="og:site_name" content="OpenPaperVerify">
+<meta property="og:type" content="{% if report.is_public %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{% if report.is_public %}{{ report.get_kind_display }} · {{ report.paper.title }}{% elif paper %}{{ paper.title }}{% elif person %}{{ person.name }} · OpenPaperVerify{% elif section == 'guide' %}How verification works · OpenPaperVerify{% elif section == 'reports' %}Explore verifications · OpenPaperVerify{% else %}OpenPaperVerify · Beyond Peer Review, Toward Verified Science.{% endif %}">
+<meta property="og:description" content="{% if report.is_public %}{{ report.target|truncatechars:190 }}{% else %}Explore independent tests of published findings, signed reports and shared evidence.{% endif %}">
+<meta name="twitter:card" content="summary">
+{% endif %}
+<link rel="icon" type="image/svg+xml" href="{% static 'mark.svg' %}">
+<link rel="preload" href="{% static 'fonts/newsreader.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'fonts/inter.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'style.css' %}">
+<link rel="stylesheet" href="{% static 'pages.css' %}">
+<link rel="stylesheet" href="{% static 'verification.css' %}">
+<script defer src="{% static 'ui.js' %}"></script>
+{% block head %}{% endblock %}
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+{% include "journal/icons.html" %}
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="brand" href="{% url 'home' %}" translate="no"><img src="{% static 'mark.svg' %}" width="35" height="35" alt="">OpenPaperVerify</a>
+  <nav class="main-nav" aria-label="Main">
+    <a {% if section == 'reports' %}aria-current="page"{% endif %} href="{% url 'reports' %}">Explore</a>
+    <a {% if section == 'guide' %}aria-current="page"{% endif %} href="{% url 'guide' %}">How it works</a>
+    <a {% if section == 'about' %}aria-current="page"{% endif %} href="{% url 'about' %}">About</a>
+  </nav>
+  <div class="head-actions">
+    {% if user.is_authenticated %}<a class="plain desktop" href="{% url 'account' %}"><svg class="i"><use href="#person"/></svg> Account</a>{% else %}<a class="plain desktop" href="{% url 'login' %}">Sign in</a>{% endif %}
+    <a href="{% url 'submit' %}" class="btn submit-nav"><svg class="i"><use href="#plus"/></svg><span>Verify a paper</span></a>
+    <details class="compact-menu"><summary aria-label="Navigation menu"><svg class="i"><use href="#bars"/></svg></summary>
+    <nav aria-label="Mobile"><a href="{% url 'reports' %}">Explore</a><a href="{% url 'guide' %}">How it works</a><a href="{% url 'about' %}">About</a>
+    {% if user.is_authenticated %}<a href="{% url 'account' %}">Account</a>{% if user.is_staff %}<a href="{% url 'editor' %}">Editorial desk</a>{% endif %}
+    <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button>Sign out</button></form>{% else %}<a href="{% url 'login' %}">Sign in</a><a href="{% url 'join' %}">Register</a>{% endif %}</nav>
+    </details>
+  </div>
+</div></header>
+{% if messages %}<div class="alerts wrap" role="status">{% for message in messages %}<div class="alert {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+<main id="main">{% block content %}{% endblock %}</main>
+<footer class="footer"><div class="wrap footer-grid">
+<div class="footer-about"><a class="brand small" href="{% url 'home' %}" translate="no"><img src="{% static 'mark.svg' %}" width="27" height="27" alt="">OpenPaperVerify</a>
+<p>Free, independent and open to read.</p></div>
+<nav aria-label="Platform"><strong>Platform</strong><a href="{% url 'reports' %}">Browse reports</a><a href="{% url 'submit' %}">Submit a report</a><a href="{% url 'guide' %}">How it works</a></nav>
+<nav aria-label="Community"><strong>Community</strong><a href="{% url 'about' %}">Our mission</a><a href="{% url 'guidelines' %}">Review standards</a><a href="mailto:{{ site_contact }}">Contact us <svg class="i tiny"><use href="#out"/></svg></a></nav>
+<nav aria-label="Account"><strong>Account</strong>{% if user.is_authenticated %}<a href="{% url 'account' %}">My account</a>{% if user.is_staff %}<a href="{% url 'editor' %}">Editorial desk</a>{% endif %}<form action="{% url 'logout' %}" method="post">{% csrf_token %}<button>Sign out</button></form>{% else %}<a href="{% url 'login' %}">Sign in</a><a href="{% url 'join' %}">Register</a>{% endif %}<a href="{% url 'identity' %}">Verify identity</a></nav>
+</div><div class="wrap colophon"><span translate="no">© {% now "Y" %} OpenPaperVerify</span><a href="{% url 'privacy' %}">Privacy</a><a href="{% url 'terms' %}">Terms</a></div></footer>
+</body></html>

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Find a publication · OpenPaperVerify{% endblock %}
+{% block content %}
+<div class="wrap narrow page-space">
+ <div class="overline">New verification · Step 1 of 2</div>
+ <h1>Find the original paper</h1><p class="intro">We check the DOI with Crossref or DataCite. Next, describe each contribution you tested and choose the methods you used.</p>
+ <form class="panel entry lookup-form" method="post">{% csrf_token %}{% include "journal/field.html" with field=form.doi %}
+ <p class="help">Use the final journal or conference DOI. Preprints, datasets and submissions are ineligible.</p>
+ <button class="btn">Find paper <svg class="i"><use href="#arrow"/></svg></button>
+ </form>
+ <p class="footnote">One verification can cover multiple experiments. <a href="{% url 'guide' %}#methods">Compare the four methods</a></p>
+</div>{% endblock %}

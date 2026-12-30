@@ -1,0 +1,7 @@
+<form class="search" role="search" action="{% url 'reports' %}" method="get">
+  <svg class="i"><use href="#look"/></svg>
+  <input aria-label="Search papers and reports" name="q" type="search" maxlength="255" value="{{ q }}" placeholder="Search by title, DOI, or researcher" autocomplete="off">
+  {% if method %}<input type="hidden" name="method" value="{{ method }}">{% endif %}
+  {% if outcome %}<input type="hidden" name="outcome" value="{{ outcome }}">{% endif %}
+  <button aria-label="Search" title="Search"><svg class="i"><use href="#arrow"/></svg></button>
+</form>

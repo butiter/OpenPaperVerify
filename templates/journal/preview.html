@@ -1,0 +1,23 @@
+<section class="preview" aria-labelledby="preview-heading">
+ <div class="section-title">
+  <div class="overline" id="preview-heading">Private preview</div>
+  <a class="small-link" href="#report-form">Return to editor</a>
+ </div>
+ <p class="muted">Only you can see this preview. No signatures have been requested. Save a draft to keep your changes.</p>
+ <div class="tags">
+  <span class="row-kind {{ preview.kind }}">{{ preview.get_kind_display }}</span>
+  {% if preview.is_verification %}<span class="meta">{{ preview_rows|length }} contribution{{ preview_rows|length|pluralize }}</span>{% else %}<span class="status {{ preview.finding }}">{{ preview.get_finding_display }}</span>{% endif %}
+  {% if original_author %}<span class="status">Original author involved</span>{% endif %}
+ </div>
+ <h2 class="paper-title">{{ paper.title }}</h2>
+ <p class="meta">{{ paper.venue }} · {{ paper.year }}</p>
+ <div class="byline">
+  <div>{{ user.name }} · {{ user.institution }}</div>
+  {% for person in coauthors %}<div>{{ person.name }} · {{ person.institution }}</div>{% endfor %}
+ </div>
+ <div class="manuscript public-report">
+  {% include 'journal/evidence_panel.html' with report=preview %}
+  <div class="flow article">{% include 'journal/observations.html' with report=preview rows=preview_rows %}</div>
+ </div>
+ <a href="#report-form" class="btn subtle">Continue editing</a>
+</section>

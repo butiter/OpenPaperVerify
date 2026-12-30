@@ -1,0 +1,50 @@
+<section class="contribution-form" id="entry-{{ row.prefix }}" data-row{% if row.errors %} data-invalid{% endif %}>
+ <h3 class="row-index">Contribution <span data-number>{{ number|stringformat:"02d" }}</span></h3>
+ {% include 'journal/field.html' with field=row.summary %}
+ <div class="method-head"><h3>Verification methods</h3><span class="help">Select all that apply</span></div>
+ {{ row.non_field_errors }}
+ <div class="methods">
+ {% for box,prompt,detail in row.methods %}
+  <div class="method {{ box.name }}">
+   <label class="tick method-check">{{ box }}<span><strong>{{ box.label }}</strong>
+    <span class="help">{{ prompt }}</span></span></label>
+   {% if box.name == 'reproduction' %}
+   <fieldset class="outcome-choice">
+    <legend class="sr-only">Reproduction outcome</legend>
+    <div class="outcome-grid">
+     {% for option,guide in row.outcomes %}
+      <label class="outcome-option">
+       {{ option.tag }}
+       <span class="outcome-face">{% include 'journal/medal.html' with grade=option.data.value only %}<span>{{ option.choice_label }}</span></span>
+       <span class="sr-only">{{ guide }}</span>
+      </label>
+     {% endfor %}
+    </div>
+    <div class="outcome-hints help" aria-live="polite" aria-atomic="true">
+     <span class="unselected">Select your reproduction outcome.</span>
+     {% for option,guide in row.outcomes %}<span class="hint-{{ option.data.value }}">{{ guide }}</span>{% endfor %}
+    </div>
+    {{ row.outcome.errors }}
+   </fieldset>
+   {% endif %}
+   <details class="method-note"{% if detail.errors %} open{% endif %}>
+    <summary><span>Details<span class="sr-only"> for {{ box.label }}</span></span><svg class="i tiny" aria-hidden="true"><use href="#down"/></svg></summary>
+    <div class="field{% if detail.errors %} invalid{% endif %}">
+     <label for="{{ detail.id_for_label }}">{{ detail.label }} <span class="help">Optional</span></label>
+     {{ detail }}
+     {{ detail.errors }}
+    </div>
+   </details>
+  </div>
+ {% endfor %}
+ </div>
+ <div class="field row-comment{% if row.comments.errors %} invalid{% endif %}">
+  <label for="{{ row.comments.id_for_label }}">Comments <span class="help">Optional</span></label>
+  {{ row.comments }}{{ row.comments.errors }}
+ </div>
+ <details class="drop-row"{% if entries.total_form_count == 1 %} hidden{% endif %}>
+  <summary>Remove contribution</summary>
+  <p class="help">This removes the contribution and its experiment details from the form.</p>
+  <button type="submit" name="intent" value="remove-{{ index }}" formnovalidate class="danger-text">Confirm removal</button>
+ </details>
+</section>

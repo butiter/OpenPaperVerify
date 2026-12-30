@@ -1,0 +1,8 @@
+{% with groups=report.results %}
+{% if groups %}<div class="result-summary">
+ {% for grade,count in groups %}
+ <span class="outcome-badge">{% include 'journal/medal.html' with grade=grade.value only %}{{ grade.label }}{% if report.contributions.all|length > 1 %} × {{ count }}{% endif %}<span class="sr-only"> reproduction{% if count != 1 %}s{% endif %}</span></span>
+ {% endfor %}
+</div>{% endif %}
+{% endwith %}
+{% if report.missing_evidence %}<span class="missing-label">{{ report.missing_evidence }}</span>{% endif %}

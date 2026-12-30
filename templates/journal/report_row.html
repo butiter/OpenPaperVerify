@@ -1,0 +1,14 @@
+<article class="report-row{% if report.is_verification %} multi-report{% endif %}">
+ {% if report.is_verification %}
+ <div class="row-kind verification"><svg class="i"><use href="#page"/></svg>{{ report.contributions.all|length }} contribution{{ report.contributions.all|length|pluralize }}</div>
+ {% else %}
+ <div class="row-kind {{ report.kind }}"><svg class="i"><use href="{% if report.kind == 'challenge' %}#split{% else %}#repeat{% endif %}"/></svg>{{ report.get_kind_display }}</div>
+ {% endif %}
+ <div class="row-summary"><div class="meta">{{ report.paper.venue }} · {{ report.paper.year }}</div>
+ <h3><a href="{{ report.get_absolute_url }}">{{ report.paper.title }}</a></h3>
+ <p>{{ report.target|truncatechars:155 }}</p>
+ {% if report.is_verification %}<div class="method-summary">{% for method in report.methods %}<span>{{ method.label }}</span>{% endfor %}</div>{% endif %}
+ <div class="meta">By {% for sig in report.signatures.all %}{{ sig.person.name }}{% if not forloop.last %}, {% endif %}{% endfor %}{% if report.author_reproduction %} · Original author involved{% endif %}</div></div>
+ <div class="row-stamp">{% if report.is_verification %}{% include 'journal/results.html' %}{% else %}<span class="status {{ report.finding }}">{{ report.get_finding_display }}</span>{% endif %}<time datetime="{{ report.published|date:'Y-m-d' }}">{{ report.published|date:"j M Y" }}</time></div>
+ <svg class="i row-arrow"><use href="#arrow"/></svg>
+</article>

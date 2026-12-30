@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Privacy notice · OpenPaperVerify{% endblock %}
+{% block content %}<div class="wrap narrow page-space prose">
+<div class="overline">OpenPaperVerify</div><h1>Privacy notice</h1>
+<p class="opening">You can read reports without an account. Public contributions carry a verified name and affiliation.</p>
+<h2>Account and identity information</h2>
+<p>We use your institutional email for registration, security and editorial notices. We store a password hash. Editors use additional authentication. Unlisted organizations may need to supply their name and website for review.</p>
+<p>If you choose verification, we collect your name, affiliation, ORCID iD, consent and any supporting link you submit. ORCID authenticates your iD. We do not request permission to update your ORCID record.</p>
+<h2>What becomes public</h2>
+<p>After approval, your name, institution and ORCID iD appear on your public profile. Reports, signatures, publication dates, comments and responses may appear in public search results. Your login email, identity evidence, authorship evidence and private review notes are not public. Coauthors and editors can see private submissions relevant to their work.</p>
+<h2>Infrastructure and providers</h2>
+<p>Resend delivers account and editorial messages. ORCID handles identity authorization. Looking up a DOI sends that identifier to Crossref or DataCite. Visiting a linked repository is subject to that provider’s privacy practices.</p>
+<p>We use essential session and request-security cookies. We process network information for security and rate limiting. We do not use advertising trackers or sell personal information.</p>
+<h2>Retention and choices</h2>
+<p>When you select Save draft, we store your unfinished report with your account. Draft text and links are encrypted. They are not shared with coauthors or editors. You can resume or delete a draft from your account. Submitting the report removes the working draft and starts the signature or review process.</p>
+<p>We keep account and review records to operate the service and preserve attribution and editorial history. Sign-in codes expire promptly. Withdrawn reports are removed from public view, though editorial records and backups may remain. Other people may retain copies of publicly shared material.</p>
+<p>For access, correction, withdrawal, account closure or privacy questions, email <a href="mailto:{{ site_contact }}">{{ site_contact }}</a> from your registered address. Do not send passwords or identity documents by email.</p>
+</div>{% endblock %}

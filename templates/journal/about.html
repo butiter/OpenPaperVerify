@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Our mission · OpenPaperVerify{% endblock %}
+{% block content %}
+<div class="wrap inner page-space">
+<div class="overline">Our mission</div><h1 class="mission">Beyond Peer Review,<br><em>Toward Verified Science.</em></h1>
+<div class="editorial prose">
+<p class="opening">A paper can describe an experiment in a few paragraphs. Repeating it can take months. We want that work to be visible, useful and worth doing.</p>
+<p>OpenPaperVerify is an independent, free, noncommercial platform where researchers verify published work one contribution at a time. A single report can reproduce a result, test individual components, explore how far a claim holds and examine the reasoning behind it. Anyone can read the evidence.</p>
+<h2>Show what happened</h2>
+<p>A team can follow the published steps and arrive at a different answer. The discrepancy may come from an unstated choice of seed, preprocessing step or evaluation metric. Sharing the complete code and actual outputs gives readers a chance to trace the difference themselves.</p>
+<h2>Make disagreements useful</h2>
+<p>Contributors sign their work. Original authors can respond, describe missing details and share corrections. A result that fails to reproduce can teach us as much about a method as one that does.</p>
+<h2>Give verification lasting credit</h2>
+<p>Every published report has a link and an exportable citation. Our long-term goal is to preserve reports in research archives and give each one its own DOI, so the people who do the work can be credited in future papers.</p>
+<p>Today, the DOI on a report identifies the original publication. Report DOIs are a future goal.</p>
+<div class="actions"><a class="btn" href="{% url 'guide' %}">How it works <svg class="i"><use href="#arrow"/></svg></a><a class="text-link" href="mailto:{{ site_contact }}">Get in touch <svg class="i"><use href="#out"/></svg></a></div>
+</div></div>{% endblock %}

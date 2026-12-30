@@ -1,0 +1,6 @@
+<div class="paper-ref">
+ <div class="meta">{{ paper.venue }} · {{ paper.year }}</div>
+ <h2>{% if link %}<a href="{{ paper.get_absolute_url }}">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}</h2>
+ {% if paper.authors %}<p class="muted">{{ paper.authors }}</p>{% endif %}
+ <a class="doi" href="{{ paper.doi_url }}" target="_blank" rel="noopener noreferrer" translate="no">doi.org/{{ paper.doi }} <svg class="i tiny"><use href="#out"/></svg></a>
+</div>

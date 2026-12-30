@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}{{ paper.title }} · OpenPaperVerify{% endblock %}
+{% block content %}<div class="wrap inner page-space">
+<a class="back" href="{% url 'reports' %}"><svg class="i"><use href="#back"/></svg>Explore</a>
+<p class="overline">Published paper · {{ paper.year }}</p><h1 class="paper-title">{{ paper.title }}</h1>
+<p class="intro">{{ paper.authors }}</p><p class="muted">{{ paper.venue }}</p>
+<a class="doi" href="{{ paper.doi_url }}" target="_blank" rel="noreferrer" translate="no">doi.org/{{ paper.doi }} <svg class="i tiny"><use href="#out"/></svg></a>
+<div class="section-title subheading"><h2>Verification reports</h2><a class="text-link" href="{% url 'submit' %}?doi={{ paper.doi|urlencode }}"><svg class="i"><use href="#plus"/></svg>Verify this paper</a></div>
+<div class="report-list">{% for report in reports %}{% include "journal/report_row.html" %}{% endfor %}</div>
+</div>{% endblock %}

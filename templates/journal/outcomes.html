@@ -1,0 +1,10 @@
+<section id="outcomes" class="outcomes-guide">
+ <h2>Reproduction outcomes</h2>
+ <p>The verifier selects one outcome per contribution tested under the paper’s original settings. The other three methods leave that badge unchanged.</p>
+ <dl class="grade-key">
+  {% for grade,description in outcome_guide %}
+   <div><dt><span class="outcome-badge">{% include 'journal/medal.html' with grade=grade.value only %}{{ grade.label }}</span></dt><dd>{{ description }}</dd></div>
+  {% endfor %}
+ </dl>
+ <p class="help">A contribution with no reproduction attempt has no badge. A badge covers only the selected results. It gives no verdict on the paper as a whole.</p>
+</section>

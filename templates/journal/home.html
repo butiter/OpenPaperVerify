@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load static %}
+{% block bodyclass %}front{% endblock %}
+{% block head %}<link rel="preload" href="{% static 'fonts/newsreader-italic.woff2' %}" as="font" type="font/woff2" crossorigin>{% endblock %}
+{% block content %}
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Beyond Peer Review,<br><em>Toward Verified Science.</em></h1>
+      <p>Explore how independent researchers tested published findings, one contribution at a time.</p>
+      {% include "journal/search.html" %}
+    </div>
+    <figure class="surface">
+      <img src="{% static 'response-surface.svg' %}" width="650" height="414" fetchpriority="high" alt="An illustrative blue response surface with two runs diverging near a peak.">
+      <figcaption><span class="key original">Original</span><span class="key reproduction">Reproduction</span></figcaption>
+    </figure>
+  </div>
+</div>
+<section id="recent" class="wrap recent">
+  <div class="section-title"><h2>Recent verifications</h2>
+    <a class="text-link" href="{% url 'reports' %}">View all reports <svg class="i"><use href="#arrow"/></svg></a></div>
+  {% if reports %}
+  <div class="report-list">{% for report in reports %}{% include "journal/report_row.html" %}{% endfor %}</div>
+  {% else %}
+  <p class="lead-in">The first reviewed reports will appear here. You can combine these four methods in one verification.</p>
+  {% endif %}
+  {% include "journal/pathways.html" %}
+</section>
+{% endblock %}

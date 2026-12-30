@@ -1,0 +1,22 @@
+<form class="entry review-controls" method="post" action="{% url 'review' review_type item.pk %}">{% csrf_token %}
+{% if review_type == "report" %}<input type="hidden" name="revision" value="{{ item.revision }}">
+<label class="tick"><input type="checkbox" name="independent" value="yes">I am independent of this submission and the original paper.</label>
+<label class="tick"><input type="checkbox" name="publication" value="yes">The DOI identifies a formally published paper and the attribution is accurate.</label>
+{% if item.missing_evidence %}<p class="evidence-notice"><strong>{{ item.missing_evidence }}.</strong> You can request changes if the evidence is insufficient. To publish, assess each omission explicitly.</p>{% endif %}
+{% if item.code_url %}
+ <label class="tick"><input type="checkbox" name="code" value="yes">The public code at this version contains the environment and run instructions.</label>
+{% else %}
+ <label class="tick"><input type="checkbox" name="accept_missing_code" value="yes">I can assess this report without a code link and accept its omission.</label>
+{% endif %}
+{% if item.results_url %}
+ <label class="tick"><input type="checkbox" name="outputs" value="yes">The public artifacts include actual outputs at a fixed version.</label>
+{% else %}
+ <label class="tick"><input type="checkbox" name="accept_missing_outputs" value="yes">I can assess this report without an output link and accept its omission.</label>
+{% endif %}
+{% if item.is_verification %}<p class="help">Check each contribution against the available evidence. A reproduction badge applies only to the reported settings. Review generalizability and challenges separately.</p>{% endif %}
+{% endif %}
+<label class="tick"><input type="checkbox" name="checked" value="yes">{% if review_type == 'domain' %}I checked the domain and organization against independent sources.{% elif review_type == 'identity' %}I checked the person’s public name, ORCID and affiliation.{% elif review_type == 'report' %}The available evidence is sufficient for publication and contains no apparent private data.{% else %}I confirmed this person is an original author and reviewed their response.{% endif %}</label>
+<label class="field"><span>Note to contributor</span><textarea name="note" maxlength="1200" rows="3" placeholder="Required if you request changes"></textarea></label>
+<div class="actions compact"><button name="verdict" value="approve" class="btn">{% if review_type == 'report' %}Publish report{% else %}Approve{% endif %}</button>
+<button name="verdict" value="return" class="btn subtle">Request changes</button></div>
+</form>

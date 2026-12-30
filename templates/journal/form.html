@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · OpenPaperVerify{% endblock %}
+{% block content %}
+<div class="wrap auth-layout">
+  <aside class="auth-art">
+    {% load static %}<img src="{% static 'response-surface.svg' %}" width="650" height="414" alt="">
+    <h2>Beyond Peer Review,<br><em>Toward Verified Science.</em></h2>
+  </aside>
+  <div class="panel auth-panel">
+    <h1>{{ title }}</h1><p class="muted">{{ subtitle }}</p>
+    {% if seed %}<div class="qr"><img src="{% url 'mfa_qr' %}" alt="Authenticator setup QR code" width="210" height="210">
+      <details><summary>Enter a setup key instead</summary><code translate="no">{{ seed }}</code></details></div>{% endif %}
+    <form class="entry" method="post">{% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form %}{% include "journal/field.html" %}{% endfor %}
+      {% if mode == 'join' %}<p class="help"><a target="_blank" rel="noopener" href="{% url 'terms' %}">Community terms</a> and <a target="_blank" rel="noopener" href="{% url 'privacy' %}">privacy notice</a></p>{% endif %}
+      {% if mode == 'login' %}<a class="small-link" href="{% url 'forgot' %}">Forgot your password?</a>{% endif %}
+      <button class="btn full" type="submit">{{ button }} <svg class="i"><use href="#arrow"/></svg></button>
+    </form>
+    {% if mode == "login" %}<p class="aside-copy">New here? <a href="{% url 'join' %}">Create an account</a></p>
+    {% elif mode == "join" or mode == "forgot" or mode == "mfa" %}<p class="aside-copy"><a href="{% url 'login' %}">Back to sign in</a></p>
+    {% elif mode == "code" %}<p class="aside-copy">No code? Check spam or <a href="{% url 'join' %}">start again</a>.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

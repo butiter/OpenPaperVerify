@@ -1,0 +1,23 @@
+<section class="panel contribution-editor" data-maximum="{{ max_rows }}" data-active="{{ active }}">
+ <div class="contribution-toolbar">
+  <h2>Contribution<span class="no-script-plural">s</span></h2>
+  <div class="contribution-tabs" role="group" aria-label="Choose a contribution" hidden></div>
+  <button type="submit" name="intent" value="preview" class="btn subtle preview-top" formnovalidate>
+   <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-5 22 12Q12 29 2 12Z"/><circle cx="12" cy="12" r="3.25"/></svg>Preview
+  </button>
+ </div>
+ {{ entries.management_form }}
+ {{ entries.non_form_errors }}
+ <div class="contribution-forms">
+  {% for row in entries %}
+   {% include "journal/contribution_form.html" with number=forloop.counter index=forloop.counter0 %}
+  {% endfor %}
+ </div>
+ <template id="contribution-template">{% include "journal/contribution_form.html" with row=entries.empty_form number=1 index="__prefix__" %}</template>
+ <div class="contribution-footer">
+  <button type="submit" name="intent" value="add" formnovalidate class="text-link"{% if entries.total_form_count >= max_rows %} hidden{% endif %}>
+   <svg class="i" aria-hidden="true"><use href="#plus"/></svg>Add contribution
+  </button>
+  <span class="help row-count" aria-live="polite">{{ entries.total_form_count }} of {{ max_rows }} contributions</span>
+ </div>
+</section>

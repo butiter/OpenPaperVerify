@@ -1,0 +1,34 @@
+<section class="demo" id="example" aria-labelledby="example-heading">
+ <div class="demo-lede">
+  <div class="overline">Worked example · Synthetic data</div>
+  <h2 id="example-heading">Which method wins?</h2>
+  <p>Both methods classified the same 500 examples. One class appears four times as often as the other. Switch the averaging rule to see how the ranking changes.</p>
+  <details>
+   <summary>Inspect the calculation</summary>
+   <table>
+    <caption>Correct predictions by class</caption>
+    <thead><tr><th scope="col">Class</th><th scope="col">Total</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+    <tbody><tr><th scope="row">Common</th><td>400</td><td>360</td><td>344</td></tr>
+     <tr><th scope="row">Rare</th><td>100</td><td>76</td><td>82</td></tr></tbody>
+   </table>
+   <p><strong>Micro</strong> divides total correct predictions by 500. Method A gets <span translate="no">(360 + 76) / 500 = 87.2%</span>.</p>
+   <p><strong>Macro</strong> averages the two class recalls. Method A gets <span translate="no">(90% + 76%) / 2 = 83.0%</span>.</p>
+  </details>
+ </div>
+ <fieldset class="demo-chart">
+  <legend class="sr-only">Choose an averaging rule</legend>
+  <input class="sr-only" type="radio" name="average" id="micro" checked><label for="micro">Micro average</label>
+  <input class="sr-only" type="radio" name="average" id="macro"><label for="macro">Macro average</label>
+  <div class="demo-result" aria-live="polite" aria-atomic="true">
+   <div class="dotplot">
+    <span class="axis" aria-hidden="true" translate="no"><span>80%</span><span>85%</span><span>90%</span></span>
+    <strong translate="no">A</strong><div class="track" aria-hidden="true"><i></i></div>
+    <b translate="no"><span class="micro">87.2%</span><span class="macro">83.0%</span></b>
+    <strong translate="no">B</strong><div class="track b" aria-hidden="true"><i></i></div>
+    <b translate="no"><span class="micro">85.2%</span><span class="macro">84.0%</span></b>
+   </div>
+   <div class="micro explanation"><h3>A leads by 2 points</h3><p>Each example counts equally. A’s advantage on the common class carries more weight.</p></div>
+   <div class="macro explanation"><h3>B leads by 1 point</h3><p>Each class counts equally. B’s stronger performance on the rare class reverses the ranking.</p></div>
+  </div>
+ </fieldset>
+</section>

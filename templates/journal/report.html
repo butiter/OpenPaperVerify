@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ report.get_kind_display }} · {{ report.paper.title }} · OpenPaperVerify{% endblock %}
+{% block description %}{{ report.target|truncatechars:180 }}{% endblock %}
+{% block content %}
+<div class="wrap inner page-space">
+<a class="back" href="{% if report.is_public %}{% url 'reports' %}{% else %}{% url 'account' %}{% endif %}"><svg class="i"><use href="#back"/></svg>{% if report.is_public %}All reports{% else %}My account{% endif %}</a>
+{% if not report.is_public %}<div class="alert"><strong>Private · {{ report.get_stage_display }}</strong> · Revision {{ report.revision }}
+{% if report.review_note %}<p>{{ report.review_note }}</p>{% endif %}
+{% if report.stage == 'returned' and user == report.lead %}<a href="{% url 'revise' report.pk %}" class="text-link">Revise and resubmit <svg class="i"><use href="#arrow"/></svg></a>{% endif %}</div>{% endif %}
+<div class="tags"><span class="row-kind {{ report.kind }}"><svg class="i"><use href="{% if report.kind == 'challenge' %}#split{% else %}#repeat{% endif %}"/></svg>{{ report.get_kind_display }}</span>
+{% if report.is_verification %}<span class="meta">{{ report.contributions.all|length }} contribution{{ report.contributions.all|length|pluralize }}</span>{% else %}<span class="status {{ report.finding }}">{{ report.get_finding_display }}</span>{% endif %}{% if report.author_reproduction %}<span class="status">{% if report.is_verification %}Original author involved{% else %}Author reproduction{% endif %}</span>{% endif %}</div>
+<h1 class="paper-title">{{ report.paper.title }}</h1>
+<p class="meta">{{ report.paper.venue }} · {{ report.paper.year }} {% if report.published %} · Report published {{ report.published|date:"j F Y" }}{% endif %}</p>
+<div class="byline">
+{% for sig in report.signatures.all %}<div><a href="{{ sig.person.get_absolute_url }}">{{ sig.person.name }}</a> · {{ sig.person.institution }}
+{% if not report.is_public %} · {% if sig.signed_at %}Signed{% else %}Awaiting signature{% endif %}{% endif %}</div>{% endfor %}
+</div>
+<div class="manuscript public-report">
+ {% include 'journal/evidence_panel.html' %}
+ <div class="flow article">
+  {% include 'journal/observations.html' with rows=report.contributions.all %}
+  {% if report.stage == 'waiting' and signature and not signature.signed_at %}
+   <section class="panel stack">
+    <h3>Confirm your contribution</h3><p>Revision {{ report.revision }} will show your verified name and institution.</p>
+    <form method="post" class="entry" action="{% url 'sign' report.pk %}">{% csrf_token %}
+    <input type="hidden" name="revision" value="{{ report.revision }}">
+    <label class="tick"><input type="checkbox" name="author" value="yes">I am also an original author.</label>
+    <label class="tick"><input type="checkbox" name="consent" value="yes">I have reviewed this report, any materials provided and any missing links. I agree to sign this version.</label>
+    <div class="actions compact"><button class="btn" name="choice" value="sign">Sign report</button><button name="choice" value="decline" class="btn subtle">Decline</button></div>
+    </form>
+   </section>
+  {% endif %}
+  {% if report.stage == "pending" and user.is_staff and not may_review %}
+    <p class="alert">An independent editor must review this submission because you are listed on the report or its source paper.</p>
+  {% endif %}
+  {% if report.stage == "pending" and may_review %}
+    <section class="panel stack"><h3>Editorial checks</h3>{% include 'journal/review_controls.html' with review_type="report" item=report %}</section>
+  {% endif %}
+  {% if report.is_public %}
+  <section id="discussion" class="rule-top">
+   <h2>Discussion</h2>
+   {% for c in discussion %}<article class="comment {% if c.response %}response{% endif %}">
+    {% if c.response %}<span class="status confirmed">Author response</span>{% endif %}
+    <p class="comment-head"><a href="{{ c.person.get_absolute_url }}">{{ c.person.name }}</a> · {{ c.person.institution }} · {{ c.created|date:"j M Y" }}</p>
+    <div class="prose">{{ c.text|linebreaks }}</div>
+    {% if user == c.person or user.is_staff %}<details><summary>Manage comment</summary><form method="post" action="{% url 'remove_comment' c.pk %}">{% csrf_token %}<button class="danger-text">Remove from discussion</button></form></details>{% endif %}
+   </article>{% empty %}<p class="muted">No comments yet.</p>{% endfor %}
+   {% if user.verified %}<form method="post" class="panel entry" action="{% url 'comment' report.pk %}#discussion">
+    {% csrf_token %}{{ comment_form.non_field_errors }}
+    {% for field in comment_form %}{% include "journal/field.html" %}{% endfor %}
+    <button class="btn">Submit comment</button>
+   </form>{% else %}<p class="footnote"><a href="{% url 'identity' %}">Verify your identity</a> to post a comment or an original author’s response.</p>{% endif %}
+  </section>
+  <p class="footnote">To flag a problem or request a correction, <a href="mailto:{{ editor_contact }}?subject=Report%20{{ report.id }}">contact the editors</a>.</p>
+  {% endif %}
+  {% if report.stage != 'withdrawn' %}
+   {% if signature.signed_at or user.is_staff %}
+   <details class="end-action"><summary>Withdraw report</summary>
+    <form method="post" class="entry" action="{% url 'withdraw' report.pk %}">{% csrf_token %}
+    <label class="field"><span>Reason for withdrawal</span><textarea name="reason" maxlength="1200" required rows="3"></textarea></label>
+    <label class="tick"><input type="checkbox" required name="confirm" value="yes">I understand that the report and its discussion will no longer be public.</label>
+    <button class="btn danger">Withdraw this report</button></form>
+   </details>
+   {% endif %}
+  {% endif %}
+ </div>
+</div></div>
+{% endblock %}

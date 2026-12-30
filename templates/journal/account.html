@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}My account · OpenPaperVerify{% endblock %}
+{% block content %}
+<div class="wrap inner page-space">
+ <div class="section-title"><h1>My account</h1><div class="actions compact">{% if user.is_staff %}<a class="btn subtle" href="{% url 'editor' %}">Editorial desk <svg class="i"><use href="#arrow"/></svg></a>{% endif %}
+ <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn inline">Sign out</button></form></div></div>
+ <div class="two-col account-layout">
+ <aside class="panel stack">
+   <div class="overline">Researcher profile</div>
+   {% if user.verified %}<h2>{{ user.name }}</h2><span class="status confirmed">Verified</span><p>{{ user.institution }}</p>
+   {% include 'journal/orcid.html' with person=user %}
+   <a class="text-link" href="{{ user.get_absolute_url }}">Public profile <svg class="i"><use href="#out"/></svg></a>
+   {% else %}<h2>{{ user.get_identity_display|default:"Verify your identity" }}</h2>
+   <p class="muted">Only verified researchers can submit, sign or discuss reports.</p>
+   <a class="text-link" href="{% url 'identity' %}">{% if user.identity %}View verification{% else %}Get verified{% endif %} <svg class="i"><use href="#arrow"/></svg></a>{% endif %}
+   <div class="divider"></div>
+   <div class="overline">Private details</div>
+   <p translate="no">{{ user.email }}</p>
+   <a class="small-link" href="{% url 'password' %}">Change password</a>
+   {% if user.is_staff %}<p class="help">Two-factor authentication is enabled.</p>{% endif %}
+ </aside>
+ <section class="stack">
+  {% if drafts %}
+  <h2>Private drafts</h2>
+  {% for draft in drafts %}
+  <article class="panel stack private-draft">
+   <p class="meta">{{ draft.get_kind_display }}{% if draft.previous_id %} · Revision{% endif %} · {{ draft.updated|date:"j M Y, H:i" }} UTC</p>
+   <h3><a href="{{ draft.get_absolute_url }}">{{ draft.paper.title }}</a></h3>
+   <a class="text-link" href="{{ draft.get_absolute_url }}">Resume draft <svg class="i"><use href="#arrow"/></svg></a>
+   <details><summary>Delete draft</summary>
+    <form class="entry" method="post" action="{% url 'discard' draft.stamp %}">{% csrf_token %}
+     <label class="tick"><input type="checkbox" name="confirm" value="yes" required>I understand that I cannot recover this draft.</label>
+     <button class="btn danger">Delete this draft</button>
+    </form>
+   </details>
+  </article>
+  {% endfor %}{% endif %}
+  <div class="section-title"><h2>My reports</h2><a class="text-link" href="{% url 'submit' %}"><svg class="i"><use href="#plus"/></svg> Submit report</a></div>
+  {% for signature in signatures %}{% with item=signature.report %}
+  <a class="panel mini-row" href="{{ item.get_absolute_url }}"><div>
+   <span class="status {{ item.stage }}">{% if item.stage == 'waiting' and not signature.signed_at %}Signature requested{% else %}{{ item.get_stage_display }}{% endif %}</span>
+   <h3>{{ item.paper.title }}</h3><p class="muted">{{ item.get_kind_display }} · Revision {{ item.revision }} · {{ item.updated|date:"j M Y" }}</p>
+   {% if item.is_verification %}{% include 'journal/results.html' with report=item %}{% endif %}
+  </div><svg class="i"><use href="#arrow"/></svg></a>
+  {% endwith %}{% empty %}<div class="blank"><svg class="i"><use href="#page"/></svg><p>Your submissions and requests to sign a coauthor’s report will appear here.</p><a class="text-link" href="{% url 'guide' %}">How to contribute <svg class="i"><use href="#arrow"/></svg></a></div>{% endfor %}
+  <h2 class="subheading">My discussions</h2>
+  {% for c in discussions %}<a class="panel mini-row" href="{{ c.report.get_absolute_url }}#discussion"><div><span class="status {{ c.status }}">{{ c.get_status_display }}</span>
+    <h3>{{ c.report.paper.title }}</h3><p>{{ c.text|truncatechars:150 }}</p>{% if c.note %}<p class="muted">Editor’s note · {{ c.note }}</p>{% endif %}</div><svg class="i"><use href="#arrow"/></svg></a>
+  {% empty %}<p class="muted">No comments or author responses yet.</p>{% endfor %}
+ </section>
+ </div>
+</div>
+{% endblock %}

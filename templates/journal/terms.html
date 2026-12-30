@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Community terms · OpenPaperVerify{% endblock %}
+{% block content %}<div class="wrap narrow page-space prose">
+<div class="overline">OpenPaperVerify</div><h1>Community terms</h1>
+<p class="opening">This service is free to read. To contribute, use an account you control and sign your work under your verified name.</p>
+<h2>Accounts</h2><p>Use an accurate institutional address and affiliation. Keep your password and authentication codes private. Do not impersonate another person, sign for a coauthor or misrepresent a connection to a paper.</p>
+<h2>What you share</h2><p>Submit work you have permission to share. Keep sensitive records, personal data, private datasets, passwords and access tokens out of reports and linked materials. Do not upload or link to harmful code or use the service for unsolicited promotion.</p>
+<p>You retain your rights to your contributions. By submitting them, you give OpenPaperVerify permission to store, format, display and distribute them as part of the service, including your approved public attribution. Linked repositories keep their own licenses. Cite the original paper and credit everyone who contributed.</p>
+<h2>Editorial review</h2><p>Follow the <a href="{% url 'guidelines' %}">review standards</a>. Editors may return, decline or withdraw content, or restrict an account when needed to protect contributors or the integrity of the record. You may appeal a decision by contacting the editors.</p>
+<h2>Using reports</h2><p>Reports describe particular experiments and may contain errors. Inspect the methods and limitations before relying on a finding. We do not execute external code or guarantee that third-party archives will remain available.</p>
+<h2>Contact</h2><p>For account or content requests, write to <a href="mailto:{{ site_contact }}">{{ site_contact }}</a>. See also our <a href="{% url 'privacy' %}">privacy notice</a>.</p>
+</div>{% endblock %}

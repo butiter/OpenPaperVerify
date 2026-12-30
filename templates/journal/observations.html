@@ -1,0 +1,29 @@
+{% if report.is_verification %}
+<div class="verified-contributions">
+ <p class="help">Reproduction outcomes are reported by the contributors for the original settings.</p>
+ {% for row in rows %}
+ <section class="verified-row" id="{% if preview %}preview-{% endif %}contribution-{{ row.position }}">
+  <div class="section-title">
+   <span class="overline">Contribution {{ row.position|stringformat:"02d" }}</span>
+   {% if row.outcome %}<span class="outcome-badge">{% include 'journal/medal.html' with grade=row.outcome only %}{{ row.get_outcome_display }} reproduction</span>{% endif %}
+  </div>
+  <h2>{{ row.summary }}</h2>
+  {% for method,detail in row.methods %}
+   {% if detail or method.value != 'reproduction' %}
+   <div class="finding-block{% if not detail %} method-only{% endif %}">
+    <h3>{{ method.label }}</h3>
+    {% if detail %}<div class="prose">{{ detail|linebreaks }}</div>{% endif %}
+   </div>
+   {% endif %}
+  {% endfor %}
+  {% if row.comments %}<div class="finding-block contribution-comment"><h3>Comments</h3><div class="prose">{{ row.comments|linebreaks }}</div></div>{% endif %}
+ </section>
+ {% endfor %}
+</div>
+{% else %}
+<section><div class="overline">Tested claim</div><h2>{{ report.target }}</h2></section>
+  {% if report.original %}<section><h3>Published result</h3><div class="prose">{{ report.original|linebreaks }}</div></section>{% endif %}
+  {% if report.change %}<section><h3>What changed</h3><div class="prose">{{ report.change|linebreaks }}</div></section>{% endif %}
+  <section class="observation"><h3>Observed result</h3><div class="prose">{{ report.observed|linebreaks }}</div></section>
+{% endif %}
+{% if report.notes %}<section><h3>Report notes</h3><div class="prose">{{ report.notes|linebreaks }}</div></section>{% endif %}

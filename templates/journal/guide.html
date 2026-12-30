@@ -1,0 +1,54 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}How verification works · OpenPaperVerify{% endblock %}
+{% block content %}
+<div class="wrap inner page-space">
+<div class="overline">Contributor guide</div>
+<h1>How verification works</h1>
+<p class="intro">Start with one published paper. Summarize each contribution you tested in your own words, then select the methods you used. A reproduction alone is enough for a report.</p>
+<section id="methods" class="methods-guide">
+ <div class="overline">Four methods · One verification</div>
+ <h2>What did you test?</h2>
+ <p class="muted">In this example, a paper claims that method A improves classification accuracy over baseline B. The same verification can address all four questions.</p>
+ <div class="method-examples">
+  <article class="method-link" id="reproduction">
+   <div><svg class="i"><use href="#repeat"/></svg><span>01</span></div>
+   <h3>Reproducibility</h3>
+   <p>Can you recover the reported result? Identify the experiment, protocol, original seeds and any tolerance. If the paper reports a multi-seed mean, repeat that protocol.</p>
+   <p class="example-text">With the published split and seed, A scores 87.2% and B scores 85.2%. Both match the table exactly.</p>
+  </article>
+  <article class="method-link" id="ablation">
+   <div><svg class="i"><use href="#ablate"/></svg><span>02</span></div>
+   <h3>Ablation study</h3>
+   <p>Which component accounts for the result? Remove or replace one part at a time. State which conditions you kept fixed and compare the outputs.</p>
+   <p class="example-text">Removing the new module lowers A’s accuracy from 87.2% to 85.3% on the same split.</p>
+  </article>
+  <article class="method-link" id="generalizability">
+   <div><svg class="i"><use href="#split"/></svg><span>03</span></div>
+   <h3>Claim generalizability</h3>
+   <p>Does the conclusion hold with a different seed, dataset, preprocessing choice or evaluation setting? State the change and the limits it reveals.</p>
+   <p class="example-text">A leads when every example counts equally. With equal weight per class, B leads. <a class="small-link" href="#example">Try the calculation</a>.</p>
+  </article>
+  <article class="method-link" id="challenge">
+   <div><svg class="i"><use href="#compare"/></svg><span>04</span></div>
+   <h3>Claim challenge</h3>
+   <p>Does the comparison justify the claim? Point to the exact statement and test a problem with the baseline, metric, reasoning or experimental design.</p>
+   <p class="example-text">Only A received hyperparameter tuning. Giving B the same tuning budget erases A’s reported advantage.</p>
+  </article>
+ </div>
+</section>
+{% include 'journal/outcomes.html' %}
+{% include "journal/averaging.html" %}
+<section class="editorial">
+<h2>From evidence to publication</h2>
+<ol class="steps">
+ <li><h3>Verify your identity</h3><p>Register with a university, research institute or company email. Confirm your mailbox, set a password and link your ORCID iD. An editor checks your name and affiliation before you publish, co-sign or comment.</p></li>
+ <li><h3>Select a published paper</h3><p>Enter its formal journal or conference DOI. Check the title, authors and venue returned by the registry. A preprint alone is ineligible.</p></li>
+ <li><h3>Share the evidence</h3><p>We encourage you to provide complete code, environment details, commands and actual outputs, including failed runs. If a link is missing, you can explain why in your report notes.</p>
+ {% include "journal/evidence_notice.html" %}
+ <details><summary>Which links work?</summary><p>Use a full 40-character commit permalink, a version-specific Zenodo record, or a public archive accompanied by a full commit hash or SHA-256 checksum. Avoid moving branches and links that require permission. For large or controlled datasets, document access instructions while sharing enough permissible output for inspection.</p></details></li>
+ <li><h3>Collect signatures</h3><p>Add your coauthors’ verified ORCID iDs in credit order. They will review the same version and confirm their own attribution. The report identifies when an original author is involved.</p></li>
+ <li><h3>Submit for editorial review</h3><p>An independent editor checks the evidence and can request a revision. A revised report needs fresh signatures. Published reports have a stable link, BibTeX citation and public discussion.</p></li>
+</ol>
+<div class="actions"><a href="{% url 'submit' %}" class="btn">Submit a report <svg class="i"><use href="#arrow"/></svg></a><a href="{% url 'guidelines' %}" class="text-link">Review standards <svg class="i"><use href="#arrow"/></svg></a></div>
+</section>
+</div>{% endblock %}
