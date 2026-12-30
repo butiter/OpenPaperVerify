@@ -64,6 +64,16 @@ Tests use an isolated database, generated test credentials and a local mail outb
 
 See [Configuration](CONFIGURATION.md) for self-hosting. The distribution contains application source and static assets. Each installation supplies its own infrastructure and credentials.
 
+## License
+
+OpenPaperVerify uses the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
+It permits commercial use by eligible licensees. Section 2 excludes Anthropic,
+its affiliates and other parties defined there. It also explains the rights of
+independent users who choose their own tools. Redistributors must retain the
+required notices and pass on the Section 2 restrictions.
+
+Third-party components retain their own licenses.
+
 ## Third-party assets
 
 The Inter and Newsreader fonts include their respective [Inter license](static/fonts/inter-LICENSE.txt) and [Newsreader license](static/fonts/newsreader-LICENSE.txt). The ORCID iD icon identifies the ORCID integration.
